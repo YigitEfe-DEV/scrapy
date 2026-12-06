@@ -111,11 +111,10 @@ def get_config(use_closest: bool = True) -> ConfigParser:
     """Get Scrapy config file as a ConfigParser"""
     sources = get_sources(use_closest)
     cfg = ConfigParser()
-    cfg.read(sources)
-    for source in sources:
-        # An empty source means no scrapy.cfg was found nearby.
-        if source and Path(source).exists():
-            logger.debug(f"Using config file {source}")
+    # read() returns the files it could read, which is the list of config files
+    # in use, so they can be logged without looking for them again.
+    for source in cfg.read(sources):
+        logger.debug(f"Using config file {source}")
     return cfg
 
 
